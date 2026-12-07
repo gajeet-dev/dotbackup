@@ -25,7 +25,7 @@
 **/gmp-widevinecdm
 **/gmp-gmpopenh264
 
-Include the google account so that we dont get logged out!
+# Include the google account so that we dont get logged out!
 !**/storage/default/https+++accounts.google.com
 
 # Deliberately NOT excluding storage/default/moz-extension+++* - that's
