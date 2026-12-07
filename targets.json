@@ -1,0 +1,14 @@
+[
+  {
+    "name": "pictures",
+    "path": "~/Pictures"
+  },
+  {
+    "name": "zen-profile",
+    "path": "~/.zen"
+  },
+  {
+    "name": "projects",
+    "path": "~/Projects"
+  }
+]

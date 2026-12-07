@@ -1,0 +1,13 @@
+rclone_remote = "gdrive"
+rclone_repo_path = "dotbackup"
+
+targets_file = "targets.json"
+exclude_file = "excludes.txt"
+collapse_dirs_file = "collapse_dirs.txt"
+
+restore_staging_dir = "~/restic-restore"
+preview_scratch_repo = "~/.cache/dotbackup/preview-scratch-repo"
+
+bw_restic_item_name = "dotmanager-restic-repo"
+bw_rclone_config_item_name = "dotmanager-rclone-conf"
+rclone_config_path = "~/.config/rclone/rclone.conf"

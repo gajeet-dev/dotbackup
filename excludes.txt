@@ -1,0 +1,88 @@
+# One glob pattern per line, passed straight to `restic --exclude-file`.
+# https://restic.readthedocs.io/en/latest/040_backup.html#excluding-files
+#
+# Applies across ALL targets in targets.json, so add anything here
+# once (e.g. before adding a coding-project folder as a target) rather than
+# per-target.
+
+# --- Firefox/Zen browser profile cache & regenerable data ---
+# These are the directories that actually bloat a profile backup; none of
+# them are needed to restore your settings, keybindings, cookies, history,
+# or bookmarks - they're rebuilt automatically the next time the browser runs.
+# Run `dotbackup du zen-profile` on your real profile and check
+# the breakdown against this list - profile layouts drift between versions.
+**/cache2
+**/startupCache
+**/OfflineCache
+**/jumpListCache
+**/thumbnails
+**/safebrowsing
+**/minidumps
+**/crashes
+**/storage/default/https+++*
+**/storage/default/http+++*
+**/storage/permanent/chrome
+**/gmp-widevinecdm
+**/gmp-gmpopenh264
+
+Include the google account so that we dont get logged out!
+!**/storage/default/https+++accounts.google.com
+
+# Deliberately NOT excluding storage/default/moz-extension+++* - that's
+# per-extension local storage (browser.storage.local), which is where a
+# keyboard-shortcut/config extension could keep settings that don't sync.
+# Also NOT excluding sessionstore-backups or zen-sessions-backup - small
+# (tens of MB) and it's your actual open-tabs/session history.
+
+# Python
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.venv
+**/venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.tox
+**/*.egg-info
+**/htmlcov
+**/.coverage
+
+# Node / JavaScript (general, also covers most of Next.js)
+**/node_modules
+**/.next
+**/out
+**/.turbo
+**/.vercel
+**/.parcel-cache
+**/.eslintcache
+**/coverage
+**/*.log
+**/npm-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# Java / Spring Boot (Maven + Gradle)
+**/.gradle
+**/*.class
+# NOTE: Maven's default output dir is also called "target" and Gradle's is
+# also called "build" - both already covered below under "Rust", since
+# Rust's cargo happens to use the exact same folder names.
+**/.idea
+**/*.iml
+**/.classpath
+**/.project
+**/.settings
+
+# Rust
+**/target
+
+# General caches / build junk
+**/.cache
+*.cache
+**/dist
+**/build
+
+# Custom
+**/notes_output
+**/.django_tailwind_cli
